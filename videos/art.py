@@ -70,7 +70,8 @@ def texsh(arr,scale=1.0,tint=(1,1,1)):
 n1=fbm(512,1.5,1,2); n2=fbm(512,.4,2,30); n3=fbm(512,1.0,3,6)
 T_SOIL=texsh(.86+.09*n1+.07*n2-.22*(n3>1.9),1.6,(1,1.05,1.1)); T_CLAY=texsh(.95+.035*n1+.03*n2-.10*(fbm(512,.6,5,20)>2.6),1.0,(1,1,1))
 T_WOOD=texsh(.90+.07*np.sin(np.arange(512)[None,:]*.35+n1*1.6)+.04*n2,1.0); T_LEAF=texsh(.95+.05*n3,.6)
-FONT={k:skia.Typeface.MakeFromFile(f'font/{k}.ttf') for k in ('anton','luckiest-guy','montserrat')}
+import os
+FONT={k:skia.Typeface.MakeFromFile(os.path.join(os.path.dirname(os.path.abspath(__file__)),'font',k+'.ttf')) for k in ('anton','luckiest-guy','montserrat')}
 def text(c,s,x,y,size,fill='#ffffff',font='anton',out=0,ink='#000000',al='c',a=1,sp=0):
     f=skia.Font(FONT[font],size); f.setEdging(skia.Font.Edging.kAntiAlias); w=f.measureText(s); X=x-(w/2 if al=='c' else w if al=='r' else 0); b=skia.TextBlob(s,f)
     if out: c.drawTextBlob(b,X,y,S(ink,out,a))
