@@ -194,27 +194,31 @@ def s6(c,t):
         for i in range(4): u=(t*.4+i*.27+x)%1; y=150+i*42; drop(c,x+s*(164+u*90-abs(i-1.5)*8),y+u*20,9,-90*s,ss(0,.15,u)*(1-ss(.65,1,u)))
     c.restore(); scroll(c,t,wr-.12)
 WARM=skia.ColorFilters.Blend(C('#ffdca6'),skia.BlendMode.kMultiply)
-def sprinkler(c,t,wind):
+def shower(c,t,X,Y,wind,a):
+    # water from a watering can: some of it drifts off as mist when the wind blows
+    if a<=0: return
     r=random.Random(4)
-    for i in range(90):
-        u=(t*.85+r.random())%1; a=r.uniform(-158,-22); v=r.uniform(900,1500); sy_=v*abs(math.sin(math.radians(a))); x=math.cos(math.radians(a))*v*u*.62; y=-90-sy_*u+(sy_+90)*u*u; lost=r.random()<.62
-        if lost and u>.35: q=(u-.35)/.65; x+=wind*420*q*q; y-=260*q; c.drawCircle(x,y,10+30*q,F('#f1fbff',.55*(1-q)))
-        elif y<6: drop(c,x,y,r.uniform(9,15),(a+90)*(1-u)+u*(180 if a>-90 else -180)*.95)
-    shp(c,rr(-14,-70,28,80,6),'#6d7780',7,.2); shp(c,rr(-62,-96,124,30,14),'#e0533a',7,.2,.2); shp(c,rr(-120,0,240,18,9),'#6d7780',7,.2)
+    for i in range(110):
+        o=r.random(); u=(t*1.25+o)%1; vx=r.uniform(-330,60); y0=r.uniform(-26,26); x=X+vx*u+r.uniform(-14,14); y=Y+y0+(-Y+20)*u*u*.86+(-Y)*.14*u; lost=r.random()<.45; sz=r.uniform(8,14)
+        if lost and wind>0 and u>.25: q=(u-.25)/.75*wind; x+=520*q*q; y-=230*q*q; c.drawCircle(x,y,9+30*q,F('#f1fbff',.62*(1-q)*a)); (q<.35) and drop(c,x,y,sz*(1-q),-60*q,a)
+        elif y<4: drop(c,x,y,sz,-vx*.05*(1-u),a)
+        else: q=(y-4)/22; c.drawOval(skia.Rect.MakeXYWH(x-12-14*q,-4,24+28*q,8),F('#d8f3ff',.6*(1-min(1,q))*a))
 def s7(c,t):
-    a=LS[7]; s=w(7,'sun'); wi=w(7,'wind'); q=ss(wi-.1,wi+.3,t)
+    a=LS[7]; s=w(7,'sun'); wi=w(7,'wind'); q=ss(wi-.1,wi+.3,t); h=ss(s-.1,s+.35,t); tl=ss(a+.12,a+.42,t); po=ss(a+.34,a+.55,t)
     def over(c):
-        sprinkler(c,t,q)
+        for i in range(9):
+            u=(t*.55+i*.37)%1; x=-520+i*128+26*math.sin(i*2.1)+q*260*u; y=-6-330*u; al=.85*h*math.sin(math.pi*u); (al>.02) and c.drawPath(sm([(x+math.sin(k*1.5+t*4+i)*13,y-k*24) for k in range(5)]),S('#ffffff',10,al))
+        dx,dy,ro=385+520*(1-ss(a-.05,a+.22,t)),-452,-34*tl; an=math.radians(ro); sx,sy=-325*.86,-190*.86; shower(c,t,dx+sx*math.cos(an)-sy*math.sin(an),dy+sx*math.sin(an)+sy*math.cos(an),q,po); CAN.draw(c,dx,dy+5*math.sin(t*3),.86,None,ro)
         for i in range(6):
             u=(t*.9+i*.19)%1; x=-700+u*1500; y=-600+i*74+14*math.sin(t*3+i); (q>0) and c.drawPath(sm([(x,y),(x+90,y-14),(x+190,y+6),(x+260,y-6)]),S('#ffffff',9,.8*q*math.sin(math.pi*u)))
-    garden(c,t,0,40,1.05,[tp(-430,1,dr=.55,ripe=.3,HH=520),tp(440,2,dr=.6,ripe=.3,HH=500)],dry=.8,wet=0,over=over,sun=(-180,-640,1.2+.35*back((t-s+.05)/.3) if t>s-.05 else 1.2),mood=('#ffb54a',.16))
+    garden(c,t,0,40,1.05,[tp(-430,1,dr=.55,ripe=.3,HH=520),tp(440,2,dr=.6,ripe=.3,HH=360,stake=False)],dry=.8,wet=0,over=over,sun=(-180,-640,1.2+.35*back((t-s+.05)/.3) if t>s-.05 else 1.2),mood=('#ffb54a',.16))
 def tank(c,x,lv,t,lab,col):
     c.save(); c.translate(x,1010); p=sm([(-170,-560),(-176,-40),(-150,0),(150,0),(176,-40),(170,-560)],False,.5); g=rr(-172,-570,344,580,44); c.drawPath(g,F('#e8f7fd',.42)); c.save(); c.clipPath(g,skia.ClipOp.kIntersect,True); y=4-548*lv; top=[(q,y+math.sin(q*.035+t*5+x)*7) for q in range(-190,191,19)]; c.drawPath(poly(top+[(190,20),(-190,20)]),skia.Paint(AntiAlias=True,Shader=grad(y,10,'#62c4ee','#2f93d1','#1b62a5'))); c.drawPath(sm(top),S('#eafaff',9)); [c.drawCircle(-110+k*44,10-((t*.4+k*.23)%1)*540*lv,6+k%3*3,S('#e2f8ff',4,.8)) for k in range(6)]; c.restore()
     c.drawPath(g,S(INK,13)); [c.drawLine(110,-k*110-20,160,-k*110-20,S(INK,7)) for k in range(1,5)]; c.drawPath(sm([(-138,-500),(-142,-300),(-138,-150)]),S('#ffffff',18,.7)); shp(c,rr(-196,-600,392,56,20),col,10,.2,.2,(0,-12)); c.restore(); pill(c,lab,x,1110,46)
 def s8(c,t):
     a=LS[8]; n=w(8,'70%'); garden(c,t,0,60,1.1,[tp(-440,1,ripe=1,HH=620),tp(450,2,ripe=1,HH=600)],blur=1); c.drawRect(skia.Rect.MakeWH(W,H),F('#0f2a3a',.35)); k=back((t-a)/.35); d=ss(n-.5,n+.75,t)
-    c.save(); c.translate(0,1500*(1-min(1,k)) if k<1 else 0); tank(c,290,.95,t,'SPRINKLER','#e0533a'); tank(c,790,lerp(.95,.285,d),t,'OLLA','#c97b4c'); c.restore(); q=back((t-n+.05)/.3)
-    if q>0: c.save(); c.translate(540,270); c.scale(q,q); c.rotate(-2); text(c,'UP TO 70% LESS',0,44,122,'#ffd83a','luckiest-guy',out=34,ink=INK); c.restore()
+    c.save(); c.translate(0,1500*(1-min(1,k)) if k<1 else 0); c.translate(0,44); tank(c,290,.95,t,'WATERING CAN','#4f9d6b'); tank(c,790,lerp(.95,.285,d),t,'OLLA','#c97b4c'); c.restore(); q=back((t-n+.05)/.3)
+    if q>0: c.save(); c.translate(540,270); c.scale(q,q); c.rotate(-2); text(c,'UP TO 70% LESS',0,44,122,'#ffd83a','luckiest-guy',out=34,ink=INK); c.restore(); pill(c,'than a watering can',540,388,44,k=q)
 def table(c):
     [shp(c,rr(-700,240+i*150,1400,150,0),mix('#8f5e37','#825331',i%2),7,.14,.10,(0,-12),T_WOOD) for i in range(6)]; shp(c,poly([(-700,0),(700,0),(700,190),(-700,190)]),'#d2a06a',0,0,tex=T_WOOD); [c.drawLine(x*560/(560),0,x*1.28,190,S(INK,5,.7)) for x in (-560,-330,-110,110,330,560)]; c.drawLine(-700,0,700,0,S(INK,7)); shp(c,rr(-720,188,1440,62,4),'#b57d4b',8,.2,.25,(0,-14),T_WOOD)
 TB=Spr(1400,1100,700,10,table,1.0)

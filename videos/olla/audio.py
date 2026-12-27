@@ -70,8 +70,8 @@ while t<LS[5]-.3: x=X(.13); f0=rg.uniform(180,420); add(fx,np.sin(2*np.pi*np.cum
 pop(LS[5]+.08,240,1.1); [ding(w(5,'olla')+k*.06,84+(0,4,7,12)[k],.7) for k in range(4)]
 drips(LS[6]+.1,LS[7]-.2,8,.6); [clay_(w(6,'wrote')-.12+k*.05,.10,1500+80*k) for k in range(9)]
 t=LS[7]+.05
-while t<LS[8]-.05: x=X(.045); add(fx,bp(nz(.045),2500,9500)*np.exp(-x*60),t,.17,.5*np.sin(t*4)); t+=.082
-noise(LS[7],LS[8],1500,8000,.028); noise(w(7,'wind')-.2,LS[8]+.05,250,1100,.18,.3,.2)
+while t<LS[8]-.05: x=X(.03); add(fx,bp(nz(.03),1800,7000)*np.exp(-x*110),t+.4,.075,rg.uniform(-.5,.4)); t+=rg.uniform(.02,.055)
+whoosh(LS[7]-.02,.3,.5); clay_(LS[7]+.28,.18,900); noise(LS[7]+.35,LS[8]+.05,900,6500,.045,.2,.2); noise(w(7,'wind')-.2,LS[8]+.05,250,1100,.18,.3,.2)
 pop(LS[8]+.2,260); pop(LS[8]+.28,330); n7=w(8,'70%'); x=X(1.2); add(fx,np.sin(2*np.pi*np.cumsum(620-380*x/1.2+30*np.sin(2*np.pi*13*x))/SR)*env(1.2,.05,.2),n7-.45,.10); [ding(n7+k*.05,84+(0,4,7)[k],.7) for k in range(3)]
 o=w(9,'one'); buzzer(o-.08); whoosh(o+.12,.3,1.1); pl_=w(9,'Plug'); thud(pl_,.6); clay_(pl_,.7,700); h=w(9,'hole'); pop(h+.19,190,1.5); clay_(h+.19,.35,1100); l=w(9,'bury')+.30; whoosh(l-.4,.4,.8,0); thud(l); dirt(l); clay_(l,.35,520); ding(w(9,'rim')-.1,83)
 co=w(10,'Cover'); mo=w(10,'mosquitoes'); l=co+.42
