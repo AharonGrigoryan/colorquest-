@@ -1,0 +1,1 @@
+T=dict(go=LS[1],two=LS[2],sad=w(2,"he's")-.10,photo=LS[3],love=LS[4],reach=w(4,'dogs')-.06,trick=LS[5],fear=LS[6],kind=w(6,"he's",1)-.10,rule=LS[7],grown=LS[8],kids=w(8,'not')-.10,back=LS[9],no=w(9,'she',1)-.10,run=LS[10],hug=w(10,'mom')-.16,home2=LS[11])
