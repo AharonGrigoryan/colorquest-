@@ -74,7 +74,7 @@ def crickets(a,b,g=1):
 def tone(t,fs,d,g): x=X(d); add(fx,sum(np.sin(2*np.pi*f*x) for f in fs)*env(d,.005,.01),t,g)
 def creak(a,b): d=b-a; x=X(d); f=np.cumsum(70+40*np.sin(2*np.pi*.9*x)+rg.standard_normal(len(x))*6)/SR; s=bp(2*(f%1)-1,350,2600)*env(d,.08,.12)*(.6+.4*np.sin(2*np.pi*3.3*x)); add(fx,s,a,.11)
 def siren(a,b,g): d=b-a; x=X(d); f=np.cumsum(640+260*np.sin(2*np.pi*.55*x-1.2))/SR; add(fx,bp(np.sin(2*np.pi*f)+.4*np.sin(4*np.pi*f),300,2200)*env(d,.6,.5),a,g)
-if EP not in('leo','pup'): [whoosh(LS[i]-.17,.30,.75) for i in range(1,len(ROW))]; EP!='pup' and whoosh(0,.4,.6,0)
+if EP not in('leo','pup','two'): [whoosh(LS[i]-.17,.30,.75) for i in range(1,len(ROW))]; EP not in('pup','two') and whoosh(0,.4,.6,0)
 exec(open(EP+'_sfx.py').read())
 # ---- voice, ducking, mix
 def norm(a): return a/(np.abs(a).max()+1e-9)
