@@ -19,7 +19,7 @@
 - `park.py`, `shopart.py`, `world.py`, `art.py`՝ տեսարանները
 - `<տեսանյութ>.py`՝ կադրերը, `<տեսանյութ>_mus.py`՝ երաժշտությունը, `<տեսանյութ>_sfx.py`՝ էֆեկտները
 - `<տեսանյութ>/timing.json`՝ որ բառը որ վայրկյանին է ասվում
-- `cover.py`, `cover_pup.py`՝ cover-ները, `prof.py`՝ էջի նկարները
+- `cover.py`, `cover_pup.py`, `cover_two.py`՝ cover-ները, `prof.py`՝ էջի նկարները
 
 ## Ինչպես գործարկել
 
