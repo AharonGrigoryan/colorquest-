@@ -129,7 +129,7 @@ def a13(c,t):
 def b13(c,t):
     u=t-T13; base13(c,t,0); m=ss(4.3,5.2,q12(u)); wkk=1 if 4.3<u<5.15 else 0; g=ss(6.3,6.8,q12(u)); x=lerp(700,560,m)-34*g
     who(c,x,kid(13),pose(dict(na=34,ne=72,fa=26,fe=70,hd=10),dict(na=58,ne=30,fa=8,fe=16,hd=2),m),('worry' if u>1 else 'calm') if u<6.9 else 'happy',fl=-1,t=t,seed=2,ph=q12(t)*8,wk=.6*wkk,held=lambda c,p:phone(c,p),mo=talkm(u-5.2,1.1),bl=bk(t)); who(c,300,MOMP,pose(dict(na=-4,ne=10,fa=-6,fe=14,nh=4,fh=-6,hd=6),dict(na=70,ne=8,fa=58,fe=26,lean=7,hd=5,nh=7,fh=-8),g),'calm' if u<6.4 else 'warm',fl=1 if u>4.9 else -1,t=t,seed=1,mo=talkm(u-6.7,1.2))
-    bub(c,('Mom… someone','wrote to me.'),690,84,(x+4,196),u-5.15,1.5,z=48); bub(c,('Thank you','for telling me.'),620,84,(384,180),u-6.65,9,z=50); hearts(c,880,225,u-7.2)
+    bub(c,('Mom… someone','wrote to me.'),690,84,(x+4,196),u-5.15,1.5,z=48); bub(c,('Thank you','for telling me.'),620,84,(384,180),u-6.65,9,z=50); hearts(c,922,225,u-7.2)
 SCN=[(SPL,a6,b6,6),(T8,a8,b8,8),(T10,a10,b10,10),(T13,a13,b13,13)]
 # ---------- page
 def _pg(c): c.drawPaint(F('#f3e7d3')); r=random.Random(2); [sh(c,sm([(-80,y),(300,y+r.uniform(-50,50)),(760,y+r.uniform(-50,50)),(1160,y),(1160,2100),(-80,2100)],True),k,14,.16) for y,k in ((1500,'#efdfc6'),(1720,'#ead6b8'))]
@@ -162,7 +162,7 @@ def outro(c,u):
         k=eout((u-t0)/.25); s=''.join(L); z=(104,104,104,104,150)[i]; f=ff(z); z=min(z,z*900/f.measureText(s)); y+=z*1.22 if i else 0
         if u>t0: c.save(); c.translate(540,y+26*(1-k)); s_=back((u-t0)/.3,2) if i==4 else 1; c.scale(s_,s_); c.saveLayerAlpha(None,int(255*k)); text(c,s,0,0,z,col,'montserrat'); (i==1) and c.drawPath(sm([(-20,22),(150,30),(400,20)]),S('#f7b93c',10)); c.restore(); c.restore()
     k=back((u-.35)/.45,1.4) if u>.35 else 0
-    if k>.02: c.save(); c.translate(540,1500); c.scale(2.3*k,2.3*k); c.rotate(1.2*math.sin(q12(u)*3)); rawdrop(c,lambda c:(plant(c,0,-48,1),cupw(c,0,0)),2,4,4,.3); c.restore(); text(c,'Leo & Mia Know',540,1590,44,'#8a7a66','montserrat')
+    if k>.02: c.save(); c.translate(540,1510); c.scale(2.0*k,2.0*k); c.rotate(1.2*math.sin(q12(u)*3)); rawdrop(c,lambda c:(plant(c,0,-48,1),cupw(c,0,0)),2,4,4,.3); c.restore(); text(c,'Leo & Mia Know',540,1590,44,'#8a7a66','montserrat')
     c.restore()
 def frame(c,t):
     c.drawImage(PAGE,0,0)
@@ -172,7 +172,7 @@ def frame(c,t):
             n=max(i for i,s in enumerate(SCN) if s[0]<=t); t0,fa,fb,ag=SCN[n]; e=back((t-SPL)/.45,1.1) if t<SPL+.5 else 1; title(c,t); u=t-t0
             ya,yb=Y1,Y2; d=1-eout(u/.38) if n else 0
             if d>0: p0,pa,pb,_=SCN[n-1]; o=eout(u/.38); panel(c,40-1120*o,ya,pa,t0-.01,'MOM A','#5b6f8a'); panel(c,40-1120*o,yb,pb,t0-.01,'MOM B','#d98a3e')
-            if t<SPL+.5: [panelz(c,lerp(372,y,e),lerp(960,PH,e),lerp(1.53,1,e),g,t) for y,g in ((ya,fa),(yb,fb))]; pill(c,ag,u-.35); grainp(c); return
+            if t<SPL+.5: [panelz(c,lerp(372,y,e),lerp(960,PH,e),max(1,lerp(1.53,1,e)),g,t) for y,g in ((ya,fa),(yb,fb))]; pill(c,ag,u-.35); grainp(c); return
             panel(c,40+1120*d,yb,fb,t,'MOM B','#d98a3e'); panel(c,40+1120*d,ya,fa,t,'MOM A','#5b6f8a'); pill(c,ag,u-(.35 if n==0 else .12)); n==3 and card(c,u-.75)
     if t>=TE: outro(c,t-TE)
     grainp(c)
