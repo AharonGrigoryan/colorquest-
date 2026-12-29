@@ -1,13 +1,13 @@
 # «One mistake. Two moms.»՝ Լեո, կտրած թղթի ոճ, առանց դիկտորի
 from cine import *
 import sys,subprocess
-DUR=29.1; IF=skia.ImageFilters
+DUR=39.6; IF=skia.ImageFilters
 EX.update(angry=(-11,-6,.95,-9,.8),sad=(11,4,.8,-9,0),warm=(3,4,.95,12,.1),flat=(0,0,.6,-1,0),hurt=(12,6,1.05,-9,0))
 PW,PH=1000,640; FY=570; Y1,Y2=300,980; SC=2.62; NV='#33425c'; CR='#fffaf0'; RED='#d9503f'
 MOMP={k:v for k,v in MOM.items() if k!='bag'}
-AGE={6:(116,15.5),8:(127,15.5),10:(139,15.2),13:(146,14.6)}
+AGE={6:(116,15.5),8:(127,15.5),10:(139,15.2),13:(146,14.6),16:(152,14.2)}
 kid=lambda a:{**LEO,'H':AGE[a][0],'r':AGE[a][1]}
-T8,T10,T13,TE=7.4,12.3,16.1,24.4; SPL=3.2
+T8,T10,T13,T16,TE=8.4,14.1,18.4,26.9,34.1; SPL=3.6
 q12=lambda t:math.floor(t*12+1e-6)/12
 # ---------- paper
 def rawdrop(c,fn,dx=0,dy=5,b=6,a=.33,B=None): c.saveLayer(B,skia.Paint(ImageFilter=IF.DropShadow(dx,dy,b,b,C('#1c1420',a)))); fn(c); c.restore()
@@ -15,7 +15,7 @@ def cut(c,fn,B,r=7):
     f=IF.ColorFilter(skia.ColorFilters.Blend(C(CR),skia.BlendMode.kSrcIn),IF.Dilate(r,r))
     def g(c): c.saveLayer(B,skia.Paint(ImageFilter=f)); fn(c); c.restore(); fn(c)
     rawdrop(c,g,5,8,8,.40,B)
-def sh(c,p,col,z=8,a=.32): rawdrop(c,lambda c:c.drawPath(p,F(col)),0,z*.7,z,a)
+def sh(c,p,col,z=8,a=.32): rawdrop(c,lambda c:c.drawPath(p,F(col)),0,z*.7,z,a,p.getBounds().makeOutset(4*z,4*z))
 _r=np.random.default_rng(4); _n=np.clip(_r.normal(0,1,(960,540)),-3,3); _n=(_n+np.roll(_n,1,0)+np.roll(_n,1,1))/1.7; _p=np.clip(128+_n*20,0,255).astype(np.uint8)
 PAP=skia.Image.fromarray(np.dstack([_p,_p,_p,np.full_like(_p,255)]).copy(),skia.kRGBA_8888_ColorType)
 def grainp(c): c.save(); c.scale(2,2); c.drawImage(PAP,0,0,SAMP,skia.Paint(BlendMode=skia.BlendMode.kSoftLight,Alphaf=.5)); c.restore()
@@ -38,7 +38,7 @@ def bub(c,L,x,y,tip,u,d=9,z=50,bg=CR,fg=NV,jag=0,th=0):
     def g(c):
         c.drawPath(p,F(bg))
         if th: [c.drawPath(ell(lerp(x,tip[0],m),lerp(y+h/2,tip[1],n),r,r*.85),F(bg)) for m,n,r in ((.45,.32,17),(.75,.68,11))]
-    rawdrop(c,g,0,5,6,.38); [c.drawTextBlob(skia.TextBlob(s,f),x-f.measureText(s)/2,t+z*(1.12*i+1.18),F(fg)) for i,s in enumerate(L)]; c.restore()
+    rawdrop(c,g,0,5,6,.38,p.getBounds().makeOutset(120,120)); [c.drawTextBlob(skia.TextBlob(s,f),x-f.measureText(s)/2,t+z*(1.12*i+1.18),F(fg)) for i,s in enumerate(L)]; c.restore()
 # ---------- room, cup and the plant that grows in it
 def cupw(c,x,y,mend=1,s=1):
     c.save(); c.translate(x,y); c.scale(s,s); c.drawPath(ell(29,-26,15,16),S('#ffffff',8)); c.drawPath(sm([(-27,-52),(27,-52),(22,-3),(-22,-3)],True,.2),F('#ffffff')); c.drawPath(sm([(0,-15),(-17,-31),(-9,-40),(0,-33),(9,-40),(17,-31)],True,.4),F(RED))
@@ -109,8 +109,8 @@ def a8(c,t):
     who(c,690,kid(8),dict(la=-10,le=-30,ra=-12,re=-34,hd=4*math.sin(q12(t)*3)),'worry',v='f',t=t,seed=2,lx=-.8 if u<1.6 else .9,ly=.2,mo=talkm(u-1.25,.5),bl=bk(t),behind=lambda c:(c.save(),c.translate(742,FY-150),c.rotate(18),c.drawPath(rr(-34,-46,68,88,4),F('#ffffff')),text(c,'F',8,14,50,RED),c.restore()))
     bub(c,('What’s that?',),420,76,(368,170),u-.25,9,z=48); bub(c,('Nothing.',),800,160,(730,232),u-1.2,9,z=48)
 def b8(c,t):
-    u=t-T8; c.drawImage(RB[1],0,0); tablecup(c,.12); k=ss(2.9,3.3,q12(u)); g=ss(.9,1.3,q12(u)); who(c,lerp(690,640,k),kid(8),dict(na=lerp(8,64,g),ne=20,fa=6,fe=16,hd=lerp(8,-3,k)),'sad' if u<3.2 else 'happy',fl=-1,t=t,seed=2,bl=bk(t),held=test,mo=talkm(u-1.6,.9)); who(c,lerp(320,372,k),MOMP,pose(dict(STAND,hd=6),dict(na=60,ne=22,fa=20,fe=24,lean=9,hd=9,nh=8,fh=-8),k),'warm' if u>2.7 else 'calm',t=t,seed=1,mo=talkm(u-3.0,1.1))
-    bub(c,('I failed my test.',),660,120,(655,226),u-1.6,1.35,z=50); bub(c,('Let’s fix it','together.'),600,112,(446,186),u-3.0,9,z=50)
+    u=t-T8; c.drawImage(RB[1],0,0); tablecup(c,.12); k=ss(3.3,3.7,q12(u)); g=ss(.9,1.3,q12(u)); who(c,lerp(690,640,k),kid(8),dict(na=lerp(8,64,g),ne=20,fa=6,fe=16,hd=lerp(8,-3,k)),'sad' if u<3.6 else 'happy',fl=-1,t=t,seed=2,bl=bk(t),held=test,mo=talkm(u-1.6,.9)); who(c,lerp(320,372,k),MOMP,pose(dict(STAND,hd=6),dict(na=60,ne=22,fa=20,fe=24,lean=9,hd=9,nh=8,fh=-8),k),'warm' if u>3.2 else 'calm',t=t,seed=1,mo=talkm(u-3.4,1.1))
+    bub(c,('I failed my test.',),660,120,(655,226),u-1.6,1.75,z=50); bub(c,('Let’s fix it','together.'),600,112,(446,186),u-3.4,9,z=50)
 def tablecup(c,g,x=98,dy=0): rawdrop(c,lambda c:(plant(c,x,FY-176+dy,g),cupw(c,x,FY-126+dy)),2,4,4,.35)
 BP=lambda x,s:(lambda c:c.drawPath(rr(x-s*44-28,FY-292,56,92,16),F('#d9604c')))
 def a10(c,t):
@@ -130,7 +130,35 @@ def b13(c,t):
     u=t-T13; base13(c,t,0); m=ss(4.3,5.2,q12(u)); wkk=1 if 4.3<u<5.15 else 0; g=ss(6.3,6.8,q12(u)); x=lerp(700,560,m)-34*g
     who(c,x,kid(13),pose(dict(na=34,ne=72,fa=26,fe=70,hd=10),dict(na=58,ne=30,fa=8,fe=16,hd=2),m),('worry' if u>1 else 'calm') if u<6.9 else 'happy',fl=-1,t=t,seed=2,ph=q12(t)*8,wk=.6*wkk,held=lambda c,p:phone(c,p),mo=talkm(u-5.2,1.1),bl=bk(t)); who(c,300,MOMP,pose(dict(na=-4,ne=10,fa=-6,fe=14,nh=4,fh=-6,hd=6),dict(na=70,ne=8,fa=58,fe=26,lean=7,hd=5,nh=7,fh=-8),g),'calm' if u<6.4 else 'warm',fl=1 if u>4.9 else -1,t=t,seed=1,mo=talkm(u-6.7,1.2))
     bub(c,('Mom… someone','wrote to me.'),690,84,(x+4,196),u-5.15,1.5,z=48); bub(c,('Thank you','for telling me.'),620,84,(384,180),u-6.65,9,z=50); hearts(c,922,225,u-7.2)
-SCN=[(SPL,a6,b6,6),(T8,a8,b8,8),(T10,a10,b10,10),(T13,a13,b13,13)]
+# 16 տարեկան. գիշեր, փողոց
+def street(c,A):
+    sk=('#26304a','#35425f','#1d2538','#4b5670','#f0c96a') if A else ('#3c4a86','#5866a4','#2c3766','#7a6a86','#ffd873'); c.drawRect(skia.Rect.MakeWH(PW,PH),F(sk[0])); r=random.Random(5); [c.drawCircle(r.uniform(0,PW),r.uniform(0,250),r.uniform(1.5,3.5),F('#fff6d8',.8)) for _ in range(34)]; sh(c,ell(80,150,34,34),'#fff0c0',8)
+    sh(c,sm([(-60,PH),(-60,330),(200,270),(480,330),(760,260),(1060,320),(1060,PH)],True),sk[1],12)
+    for x,w_,h in ((-30,210,210),(215,190,150),(470,230,190),(745,190,140),(960,160,200)):
+        y=FY-20-h; sh(c,poly([(x,FY+10),(x,y),(x+w_/2,y-62),(x+w_,y),(x+w_,FY+10)]),sk[2],9)
+        for i in (0,1): c.drawPath(rr(x+w_*(.2+.38*i),y+38,34,42,4),F(sk[4],.95 if (i+int(x))%3 else .25))
+    sh(c,rr(-20,FY-26,PW+40,200,2),sk[3],10); c.drawRect(skia.Rect.MakeXYWH(0,FY+34,PW,4),F('#ffffff',.18))
+def mkst(A): q=skia.Surface(PW,PH); street(q.getCanvas(),A); return q.makeImageSnapshot()
+STA,STB=mkst(1),mkst(0)
+def carp(c,x,fl,col,drv,ex,t,v=0):
+    B=skia.Rect.MakeLTRB(x-300,FY-300,x+300,FY+60); gl='#cfe6f2'
+    def fn(c):
+        c.save(); c.translate(x,FY+8-abs(math.sin(q12(t)*20))*3*v); c.scale(fl,1); c.drawPath(sm([(-232,-48),(-230,-118),(-160,-134),(-100,-226),(66,-228),(138,-136),(214,-116),(234,-84),(232,-48)],True,.18),F(col))
+        c.drawPath(poly([(-134,-138),(-86,-208),(-14,-208),(-14,-138)]),F(gl)); w=poly([(2,-138),(2,-208),(58,-208),(112,-138)]); c.drawPath(w,F(gl)); c.save(); c.clipPath(w,skia.ClipOp.kIntersect,True); c.translate(40,-174); c.scale(.34,.34); c.drawPath(ell(0,170,130,80),F(drv['top'])); head(c,drv,'s' if ex!='joy' else 'f',ex); c.restore()
+        c.drawLine(-6,-134,-6,-56,S(mix(col,'#000000',.25),4)); c.drawLine(20,-112,46,-112,S(mix(col,'#000000',.35),7)); c.drawPath(ell(222,-94,12,15),F('#fff0b8')); c.drawPath(rr(-236,-112,14,28,4),F('#b8322a')); c.restore()
+        for q in (-136,140): c.drawPath(ell(x+fl*q,FY-28,42,42),F('#262c3a')); c.drawPath(ell(x+fl*q,FY-28,19,19),F('#cfd6df')); an=x/42; [c.drawLine(x+fl*q,FY-28,x+fl*q+math.cos(an+k*2.09)*17,FY-28+math.sin(an+k*2.09)*17,S('#7d8797',4)) for k in range(3)]
+    c.drawPath(poly([(x+fl*224,FY-96),(x+fl*520,FY-150),(x+fl*520,FY+20)]),skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear(points=[skia.Point(x+fl*224,0),skia.Point(x+fl*520,0)],colors=[C('#fff0b8',.55),C('#fff0b8',0)]),MaskFilter=blur(6))); cut(c,fn,B,6)
+PAL=dict(skin='#d9a27c',hair='#23181a',hs='cap',top='#4f8f7a')
+def a16(c,t):
+    u=t-T16; c.drawImage(STA,0,0); q=ss(4.6,6.6,q12(u)); d=ss(2.7,3.4,u); wk_=4.6<u<6.6; x=lerp(285,440,q); carp(c,742,-1,'#6f7f96',PAL,'talk' if .5<u<2.4 else 'calm',t); who(c,x,kid(16),dict(na=8,ne=14,fa=-4,fe=14,lean=3+3*d,hd=4+16*d),'worry' if u<5 else 'sad',t=t,seed=2,ph=q12(t)*5,wk=.45 if wk_ else 0,bl=bk(t))
+    if d>0: c.drawRect(skia.Rect.MakeWH(PW,PH),skia.Paint(Shader=radial(x,340,640,('#0e1424',0),('#0e1424',.6*d))))
+    bub(c,('I only had 2 beers.','Get in!'),680,96,(705,345),u-.45,2.35,z=48); bub(c,('If I call Mom,','she’ll scream.'),525+x-285,90,(x+48,196),u-2.9,9,z=46,bg='#e9edf3',fg=RED,th=1)
+def b16(c,t):
+    u=t-T16; c.drawImage(STB,0,0); e=eout((u-4.5)/1.0); g=ss(4.5,4.9,q12(u))
+    if u>4.5: carp(c,lerp(-330,275,e),1,'#d9604c',MOMP,'happy',t,1-e)
+    who(c,735,kid(16),pose(dict(na=52,ne=112,fa=4,fe=14,hd=4),dict(na=14,ne=20,fa=6,fe=16,hd=-3),g),'worry' if u<3.4 else 'happy',fl=-1,t=t,seed=2,mo=talkm(u-1.6,1.3),bl=bk(t),held=(lambda c,p:phone(c,p)) if u<4.7 else None)
+    bub(c,('Mom… can you','come get me?'),640,88,(718,186),u-1.55,1.6,z=50); bub(c,('On my way.',),330,150,(650,262),u-3.2,1.5,z=52,bg='#4f9a63',fg=CR); bub(c,('I’m so glad','you called.'),470,96,(330,330),u-5.4,9,z=50); hearts(c,880,190,u-5.8)
+SCN=[(SPL,a6,b6,6),(T8,a8,b8,8),(T10,a10,b10,10),(T13,a13,b13,13),(T16,a16,b16,16)]
 # ---------- page
 def _pg(c): c.drawPaint(F('#f3e7d3')); r=random.Random(2); [sh(c,sm([(-80,y),(300,y+r.uniform(-50,50)),(760,y+r.uniform(-50,50)),(1160,y),(1160,2100),(-80,2100)],True),k,14,.16) for y,k in ((1500,'#efdfc6'),(1720,'#ead6b8'))]
 PAGE=surf(W,H,_pg)
