@@ -39,7 +39,7 @@ def play(t0,t1,bars,mel,bright):
                 if bright: x=X(.9); add(mus,(np.sin(2*np.pi*M(m)*x)+.35*np.sin(2*np.pi*M(m)*4*x)*np.exp(-x*14))*np.exp(-x*6.5)*np.minimum(1,x/.002),tt,.08,.2)
         t+=4*B; bar+=1
 exec(open(EP+'_mus.py').read()) if os.path.exists(EP+'_mus.py') else play(.05,END+.35,C_,mC,1)
-for i,m in enumerate((60,64,67,72,76,79,84) if EP!='pup' else ()): x=X(1.8); add(mus,(np.sin(2*np.pi*M(m)*x)+.3*np.sin(2*np.pi*M(m)*2.01*x))*np.exp(-x*3),END+.42+i*.055,.10,-.3+.1*i); add(mus,pl(m,1.2,.6,.6),END+.42+i*.055,.2)
+for i,m in enumerate((60,64,67,72,76,79,84) if EP not in('pup','call') else ()): x=X(1.8); add(mus,(np.sin(2*np.pi*M(m)*x)+.3*np.sin(2*np.pi*M(m)*2.01*x))*np.exp(-x*3),END+.42+i*.055,.10,-.3+.1*i); add(mus,pl(m,1.2,.6,.6),END+.42+i*.055,.2)
 # ---- effects
 def env(d,a,r): x=X(d); return np.minimum(1,x/a)*np.minimum(1,(d-x)/r)
 def thud(t,g=1): x=X(.5); add(fx,np.sin(2*np.pi*np.cumsum(48+90*np.exp(-x*28))/SR)*np.exp(-x*11)+.5*bp(nz(.5),80,1400)*np.exp(-x*20),t,.75*g)
@@ -74,7 +74,7 @@ def crickets(a,b,g=1):
 def tone(t,fs,d,g): x=X(d); add(fx,sum(np.sin(2*np.pi*f*x) for f in fs)*env(d,.005,.01),t,g)
 def creak(a,b): d=b-a; x=X(d); f=np.cumsum(70+40*np.sin(2*np.pi*.9*x)+rg.standard_normal(len(x))*6)/SR; s=bp(2*(f%1)-1,350,2600)*env(d,.08,.12)*(.6+.4*np.sin(2*np.pi*3.3*x)); add(fx,s,a,.11)
 def siren(a,b,g): d=b-a; x=X(d); f=np.cumsum(640+260*np.sin(2*np.pi*.55*x-1.2))/SR; add(fx,bp(np.sin(2*np.pi*f)+.4*np.sin(4*np.pi*f),300,2200)*env(d,.6,.5),a,g)
-if EP not in('leo','pup','two'): [whoosh(LS[i]-.17,.30,.75) for i in range(1,len(ROW))]; EP not in('pup','two') and whoosh(0,.4,.6,0)
+if EP not in('leo','pup','two','call'): [whoosh(LS[i]-.17,.30,.75) for i in range(1,len(ROW))]; EP not in('pup','two','call') and whoosh(0,.4,.6,0)
 exec(open(EP+'_sfx.py').read())
 # ---- voice, ducking, mix
 def norm(a): return a/(np.abs(a).max()+1e-9)
