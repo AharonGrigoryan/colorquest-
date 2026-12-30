@@ -1,7 +1,7 @@
 # «One call. Two moms.»՝ Լեո 16, սև ֆիգուրներ՝ փայլող եզրագծով, առանց դիկտորի
 from cine import *
 import sys,subprocess
-DUR=16.0; PW,PH=1000,640; FY=560; Y1,Y2=300,980; BK='#08070f'; LN='#cdc6f2'; GOLD='#ffc85a'; S1,S2,S3=2.7,6.9,10.5; TT2=12.6
+DUR=16.0; PW,PH=1000,640; FY=560; Y1,Y2=300,980; BK='#08070f'; NOW=[0]; LN='#cdc6f2'; GOLD='#ffc85a'; S1,S2,S3=2.7,6.9,10.5; TT2=12.6
 def ff(z): q=skia.Font(FONT['montserrat'],z); q.setEdging(skia.Font.Edging.kAntiAlias); return q
 def part(P,w): return P,w
 def ol(c,p,col,w=3.2,fill=BK): c.drawPath(p,F(fill)); c.drawPath(p,S(col,w))
@@ -24,9 +24,9 @@ def stick(c,x,who,P,f='calm',fl=1,y=FY,s=1,talk=0,bl=0,held=None,a=1,dx=0):
     kid=who!='mom'; col=GOLD if who=='leo' else LN; T,A,E,TR,R=80,58,56,(98 if kid else 104),(41 if kid else 43); w=dict(leg=23,arm=17)
     G=lambda n,d=0:P.get(n,d); leg=[]
     for h,k in ((G('fh',-6),G('fk',0)),(G('nh',6),G('nk',0))): kx,ky=T*sn_(h),T*cs_(h); leg.append(((kx,ky),(kx+T*sn_(h-k),ky+T*cs_(h-k))))
-    hip=max(l[1][1] for l in leg)+11; ln=G('lean',2); sh_=(TR*sn_(ln),-TR*cs_(ln)); hd=(sh_[0]+(R+8)*sn_(ln+G('hd',0)*.6),sh_[1]-(R+6)*cs_(ln+G('hd',0)*.6))
+    hip=max(l[1][1] for l in leg)+11; ln=G('lean',2)+1.3*math.sin(NOW[0]*2.6+x*.01); sh_=(TR*sn_(ln),-TR*cs_(ln)); hd=(sh_[0]+(R+8)*sn_(ln+G('hd',0)*.6),sh_[1]-(R+6)*cs_(ln+G('hd',0)*.6))
     def arm(u,v): e=(sh_[0]+A*sn_(u),sh_[1]+14+A*cs_(u)); return [(sh_[0],sh_[1]+14),e,(e[0]+E*sn_(u+v),e[1]+E*cs_(u+v))]
-    fa,na=arm(G('fa',-8),G('fe',14)),arm(G('na',8),G('ne',14))
+    br=2.5*math.sin(NOW[0]*2.6+x*.01+1); fa,na=arm(G('fa',-8)+br,G('fe',14)),arm(G('na',8)+br,G('ne',14))
     def body(c):
         capl(c,fa,w['arm'],col); ol(c,ell(*fa[2],12,12),col)
         for l in leg: capl(c,[(0,0),l[0],l[1]],w['leg'],col); ol(c,ell(l[1][0]+8,l[1][1]+3,17,9),col)
@@ -85,7 +85,7 @@ def car(c,x,fl,drv,f,t,v=0,talk=0,gold=0,two=0):
     c.scale(fl,1); c.translate(0,-b); p=sm([(-232,-48),(-230,-118),(-160,-134),(-104,-232),(70,-234),(142,-136),(214,-116),(234,-84),(232,-48)],True,.18); g=S(col,18,.35); g.setMaskFilter(blur(11)); c.drawPath(p,g); ol(c,p,col,3.6)
     for i,w_ in enumerate((poly([(-136,-138),(-88,-214),(-14,-214),(-14,-138)]),poly([(2,-138),(2,-214),(62,-214),(118,-138)]))):
         c.drawPath(w_,F('#2a2468')); c.save(); c.clipPath(w_,skia.ClipOp.kIntersect,True)
-        if i==1 or two: c.translate(44 if i else -58,-54); stick(c,0,drv if i else 'leo',dict(na=60,ne=20),f if i else ('worry' if f!='happy' else 'happy'),y=0,s=.80,talk=talk if i else 0) if 0 else (c.scale(.78,.78),c.translate(0,-0),stick(c,0,drv if i else 'leo',dict(nh=88,nk=88,fh=88,fk=88,na=70,ne=10,fa=66,fe=10),f if i else ('worry' if f!='happy' else 'happy'),y=17,s=.78,talk=talk if i else 0))
+        if i==1 or two: c.translate(44 if i else -58,-54); stick(c,0,drv if i else 'leo',dict(na=60,ne=20),f if i else ('worry' if f!='happy' else 'happy'),y=0,s=.80,talk=talk if i else 0) if 0 else (c.scale(.78,.78),c.translate(0,-0),stick(c,0,drv if i else 'leo',dict(nh=88,nk=88,fh=88,fk=88,na=70,ne=10,fa=66,fe=10),f if i else ('worry' if drv=='pal' else 'happy'),y=17,s=.78,talk=talk if i else 0))
         c.restore(); c.drawPath(w_,S(col,3))
     c.drawLine(-6,-134,-6,-56,S(col,2.4)); c.drawLine(18,-112,44,-112,S(col,4)); c.drawPath(ell(222,-94,11,14),F('#fff0b8')); c.drawPath(rr(-236,-112,12,26,3),F('#ff4a5e'))
     c.translate(0,b)
@@ -146,6 +146,7 @@ def pill(c,s,u):
     k=back(u/.3) if u<.35 else 1
     if k>.02: c.save(); c.translate(540,Y2-20); c.scale(k,k); p=rr(-122,-34,244,68,34); c.drawPath(p,F('#120e28')); e=S('#7d6ff0',5); e.setShader(grad(-122,122,'#8f6ff0','#4f8bf5',h=True)); c.drawPath(p,e); text(c,s,0,14,40,'#ffffff','montserrat'); c.restore()
 def frame(c,t):
+    NOW[0]=t
     c.drawImage(PAGE,0,0)
     if t<S1: z=1.3+.03*t/S1; box(c,40,430,PW,840,z,lambda c:(intro(c,t))); c.save(); c.translate(40,430); intro_b(c,t); c.restore()
     else:
